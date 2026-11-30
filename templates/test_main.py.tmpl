@@ -1,0 +1,37 @@
+"""Example tests for day {{ .Day }}; fill in the expected answers."""
+
+import importlib.util
+from pathlib import Path
+import re
+
+import pytest
+
+# Load this day's solution explicitly, even when pytest collects multiple days.
+_spec = importlib.util.spec_from_file_location(
+    "day{{ printf "%02d" .Day }}_solution", Path(__file__).with_name("main.py")
+)
+assert _spec is not None and _spec.loader is not None
+_module = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_module)
+Solution = _module.Solution
+
+# Index (0-based) of the fenced code block holding the example input.
+EXAMPLE_BLOCK = 0
+
+
+@pytest.fixture
+def example_lines() -> list[str]:
+    readme = Path(__file__).with_name("README.md").read_text()
+    blocks = re.findall(r"^```[^\n]*\n(.*?)^```[^\n]*$", readme, re.MULTILINE | re.DOTALL)
+    return blocks[EXAMPLE_BLOCK].splitlines()
+
+
+def test_first_task(example_lines: list[str]) -> None:
+    expected = -1  # placeholder: fill in with the example answer
+    assert Solution(example_lines).first_task() == expected
+
+
+@pytest.mark.skip(reason="Part two not unlocked yet: run `make update-prompt`")
+def test_second_task(example_lines: list[str]) -> None:
+    expected = -1  # placeholder: fill in with the example answer
+    assert Solution(example_lines).second_task() == expected

@@ -1,0 +1,24 @@
+# Go build artifacts
+/bin/
+*.test
+*.out
+coverage.*
+
+# Python environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.pyrefly_cache/
+
+# environment variables / secrets
+.env
+.session-cookie
+
+# input files and puzzle prompts -- redistribution not allowed by AoC rules
+**/input.txt
+solutions/**/README.md
+
+# editors
+.idea/
+.vscode/
+.DS_Store

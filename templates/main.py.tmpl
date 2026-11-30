@@ -1,0 +1,28 @@
+"""Advent of Code {{ .Year }} - Day {{ .Day }}.
+
+https://adventofcode.com/{{ .Year }}/day/{{ .Day }}
+"""
+
+from pathlib import Path
+
+
+class Solution:
+    def __init__(self, lines: list[str]) -> None:
+        self.lines = lines
+
+    def first_task(self) -> int:
+        return 0
+
+    def second_task(self) -> int:
+        return 0
+
+
+def main() -> None:
+    lines = Path(__file__).with_name("input.txt").read_text().splitlines()
+    solution = Solution(lines)
+    print("The first answer is", solution.first_task())
+    print("The second answer is", solution.second_task())
+
+
+if __name__ == "__main__":
+    main()

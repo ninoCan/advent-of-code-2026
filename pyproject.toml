@@ -1,0 +1,30 @@
+[project]
+name = "advent-of-code-2026-python"
+version = "0.1.0"
+description = "Solution for advent of code 2026"
+readme = "README.md"
+authors = [
+    { name = "Antonino Cangialosi", email = "ninocangialosi@yahoo.it" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jinja2>=3.1.6",
+    "networkx>=3.6.1",
+    "numpy>=2.3.5",
+    "scikit-learn>=1.7.2",
+    "shapely>=2.1.2",
+]
+
+# Daily solutions are standalone scripts, not an installable Python package.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["solutions"]
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.43.1",
+    "pytest>=9.0.1",
+]
