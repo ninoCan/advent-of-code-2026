@@ -58,6 +58,41 @@ func mostKFrequent(array []int, k int) []int {
 
 	return mostCommonKeys
 }
+		
+func leastKFrequent(array []int, k int) []int {
+	leastCommonKeys := make([]int, 0, k)
+	counter := make(map[int]int)
+	for _, num := range array {
+		counter[num]++
+	}
+
+	if k >= len(counter) {
+		for key := range counter {
+			leastCommonKeys = append(leastCommonKeys, key)
+		}
+		return leastCommonKeys
+	}
+
+	type freqPair struct {
+		key   int
+		count int
+	}
+
+	pairs := make([]freqPair, 0, len(counter))
+	for key, count := range counter {
+		pairs = append(pairs, freqPair{key, count})
+	}
+
+	sort.Slice(pairs, func(i, j int) bool {
+		return pairs[i].count < pairs[j].count
+	})
+
+	for i := range k {
+		leastCommonKeys = append(leastCommonKeys, pairs[i].key)
+	}
+
+	return leastCommonKeys
+}
 
 func (s *Solution) FirstTask() int {
 	numbers := s.parseLines()
@@ -70,7 +105,13 @@ func (s *Solution) FirstTask() int {
 }
 
 func (s *Solution) SecondTask() int {
-	return 0
+	numbers := s.parseLines()
+	mostCommon := leastKFrequent(numbers, 3)
+	answer := 1
+	for _, num := range mostCommon {
+		answer *= num
+	}
+	return answer
 }
 
 func main() {
