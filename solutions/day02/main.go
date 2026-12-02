@@ -55,12 +55,13 @@ func (s *Solution) FirstTask() int {
 	return traveledDistance
 }
 
-func (s *Solution) SecondTask() int {
-	return 0
+func (s *Solution) SecondTask(instruction string) string {
+	return ""
 }
 
 func main() {
 	solution := NewSolution(aoc.MustReadInput())
 	fmt.Println("The first answer is", solution.FirstTask())
-	fmt.Println("The second answer is", solution.SecondTask())
+	partTwo := NewSolution([]string{solution.SecondTask(aoc.MustReadInput()[0])})
+	fmt.Println("The second answer is", partTwo.FirstTask())
 }

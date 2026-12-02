@@ -23,12 +23,25 @@ func TestFirstTask(t *testing.T) {
 	}
 }
 
-func TestSecondTask(t *testing.T) {
-	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLines(t)).SecondTask()
-	if actual != expected {
-		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
+func TestSecondTaskRearranges(t *testing.T) {
+	expected := []string{"rrbbyy", "rvvvbg"}
+	programs := []string{"rybryb", "vrvbvg"}
+	for i, program := range programs {
+		actual := NewSolution([]string{}).SecondTask(program)
+		if actual != expected[i] {
+			t.Errorf("SecondTask() = %s, expected %s", actual, expected[i])
+		}
+	}
+}
+
+func TestSecondTaskEndToEnd(t *testing.T) {
+	expected := []int{32, 33, 55, 103}
+	programs := []string{"rybryb", "vrvbvg", "groovyyoyo", "roygbvroygbvroygbv"}
+	for i, program := range programs {
+		actual := NewSolution([]string{NewSolution([]string{}).SecondTask(program)}).FirstTask()
+		if actual != expected[i] {
+			t.Errorf("FirstTask() = %d, expected %d", actual, expected[i])
+		}
 	}
 }
 
@@ -40,6 +53,7 @@ func BenchmarkSolution(b *testing.B) {
 	for b.Loop() {
 		s := NewSolution(lines)
 		s.FirstTask()
-		s.SecondTask()
+		e2e := NewSolution([]string{s.SecondTask(lines[0])})
+		e2e.FirstTask()
 	}
 }
