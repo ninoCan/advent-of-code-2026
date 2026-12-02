@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"sort"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
 )
@@ -56,7 +57,18 @@ func (s *Solution) FirstTask() int {
 }
 
 func (s *Solution) SecondTask(instruction string) string {
-	return ""
+	letters := []rune(instruction)
+	sort.Slice(letters, func(i, j int) bool {
+		// Ensure 'r' is always first, then sort by letter value
+		if letters[i] == rune('r') {
+			return true
+		}
+		if letters[j] == rune('r') {
+			return false
+		}
+		return letterValue(letters[i]) > letterValue(letters[j])
+	})
+	return string(letters)
 }
 
 func main() {
