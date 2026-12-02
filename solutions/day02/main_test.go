@@ -7,20 +7,19 @@ import (
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
 )
 
-// exampleBlock is the index (0-based) of the ``` code block in README.md
-// holding the example input. Alternatively use aoc.LinesRange("README.md", n, m).
-const exampleBlock = 0
-
 func provideTestLines(t testing.TB) []string {
 	t.Helper()
-	return aoc.MustExample(t, exampleBlock)
+	return []string{"roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"}
 }
 
 func TestFirstTask(t *testing.T) {
-	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLines(t)).FirstTask()
-	if actual != expected {
-		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
+	expected := []int{16, 11, 30, 35}
+	programs := []string{"obbvb", "roygbv", "vbgyor", "vvvvvv"}
+	for i, program := range programs {
+		actual := NewSolution([]string{program}).FirstTask()
+		if actual != expected[i] {
+			t.Errorf("FirstTask() = %d, expected %d", actual, expected[i])
+		}
 	}
 }
 
