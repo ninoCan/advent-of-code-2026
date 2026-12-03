@@ -14,7 +14,7 @@ import (
 
 func provideTestLines(t testing.TB) [][]string {
 	t.Helper()
-	examples := make([][]string, 10)
+	examples := make([][]string, 18)
 	for i := range examples {
 		examples[i] = aoc.MustExample(t, i)
 	}
@@ -24,6 +24,9 @@ func provideTestLines(t testing.TB) [][]string {
 func TestFirstTask(t *testing.T) {
 	expected := []int{1, 1, 1, 1, 2, 2, 2, 2, 5, 30}
 	for i, lines := range provideTestLines(t) {
+		if i > 9 {
+			break
+		}
 		actual := NewSolution(lines).FirstTask()
 		if actual != expected[i] {
 			t.Errorf("FirstTask() = %d, expected %d for the field\n%s", actual, expected[i], strings.Join(lines, "\n"))
@@ -32,11 +35,13 @@ func TestFirstTask(t *testing.T) {
 }
 
 func TestSecondTask(t *testing.T) {
-	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLines(t)[0]).SecondTask()
-	if actual != expected {
-		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
+	expected := []int{1, 1, 1, 1, 6, 6, 5, 196}
+	for i, answer := range expected {
+		lines := provideTestLines(t)[10 + i]
+		actual := NewSolution(lines).SecondTask()
+		if actual != answer {
+			t.Errorf("SecondTask() = %d, expected %d for the field\n%s", actual, answer, strings.Join(lines, "\n"))
+		}
 	}
 }
 
