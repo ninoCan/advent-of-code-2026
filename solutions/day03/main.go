@@ -38,11 +38,11 @@ func (s *Solution) isVertexOfASquare(anchor, right Coord) bool {
 }
 	
 func (s *Solution) isVertexOfARotatedSquare(anchor, right Coord) bool {
-	h_offset := right.x - anchor.x
-	v_offset := right.y - anchor.y
+	horizontalOffset := right.x - anchor.x
+	verticalOffset := right.y - anchor.y
 	
-	bottom := Coord{anchor.x - v_offset, anchor.y + h_offset}
-	diagonal := Coord{right.x - v_offset, right.y + h_offset}
+	bottom := Coord{anchor.x - verticalOffset, anchor.y + horizontalOffset}
+	diagonal := Coord{right.x - verticalOffset, right.y + horizontalOffset}
 	return s.trees.Has(bottom) && s.trees.Has(diagonal)	
 }
 
