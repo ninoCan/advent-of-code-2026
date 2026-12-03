@@ -6,18 +6,49 @@ import (
 	"fmt"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
+	"github.com/ninoCan/advent-of-code-2026/utils/set"
 )
+
+type Coord struct {
+	x, y int
+}
 
 type Solution struct {
 	lines []string
+	trees set.Set[Coord]
 }
 
 func NewSolution(lines []string) *Solution {
-	return &Solution{lines: lines}
+	trees := set.New[Coord]()
+	for y, line := range lines {
+		for x, char := range line {
+			if char == '#' {
+				trees.Add(Coord{x, y})
+			}
+		}
+	}
+	return &Solution{lines: lines, trees: trees}
+}
+
+func (s *Solution) isVertexOfASquare(anchor, right Coord) bool {
+	side := right.x - anchor.x
+	bottom := Coord{anchor.x, anchor.y + side}
+	diagonal := Coord{right.x, right.y + side}
+	return s.trees.Has(bottom) && s.trees.Has(diagonal)
 }
 
 func (s *Solution) FirstTask() int {
-	return 0
+	squareNumber := 0
+	for anchor := range s.trees {
+		for right := range s.trees {
+			if right.y == anchor.y && right.x > anchor.x {
+				if s.isVertexOfASquare(anchor, right) {
+					squareNumber++
+				}
+			}
+		}
+	}
+	return squareNumber
 }
 
 func (s *Solution) SecondTask() int {
