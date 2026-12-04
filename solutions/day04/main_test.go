@@ -24,6 +24,14 @@ func TestFirstTaskLineByLine(t *testing.T) {
 			t.Errorf("FirstTask() = %d, expected %d for line %q", actual, expected[i], line)
 		}
 	}
+	cornerCases := []string{"??o?vv??"}
+	expected = []int{4}
+	for i, line := range cornerCases {
+		actual := NewSolution([]string{line}).FirstTask()
+		if actual != expected[i] {
+			t.Errorf("FirstTask() = %d, expected %d for corner case %q", actual, expected[i], line)
+		}
+	}
 }
 
 func TestFirstTask(t *testing.T) {
