@@ -5,21 +5,24 @@ package main
 import (
 	"fmt"
 	"regexp"
+	"sort"
 	"strings"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
-	"github.com/ninoCan/advent-of-code-2026/utils/set"
 	"github.com/ninoCan/advent-of-code-2026/utils/fn"
 )
 
 type Solution struct {
 	lines []string
-	instructionSet set.Set[rune]
+}
+
+type Entry struct {
+	Key  rune
+	Indices []int
 }
 
 func NewSolution(lines []string) *Solution {
-	instructionSet := set.Set[rune]{'r': {},'o': {},'y': {},'g': {},'b': {},'v': {}}
-	return &Solution{lines: lines, instructionSet: instructionSet}
+	return &Solution{lines: lines}
 }
 
 // Create a regex pattern matching the sequence and/or its subsequences.
@@ -61,6 +64,33 @@ func isCompatible(pattern, line string) bool {
 	return true
 }
 
+func orderIndices(commands map[rune][]int) []Entry {
+	entries := make([]Entry, 0, len(commands))
+	for key, indices := range commands {
+		entries = append(entries, Entry{Key: key, Indices: indices})
+	}
+	
+	sort.Slice(entries, func(i, j int) bool {
+		return len(entries[i].Indices) > len(entries[j].Indices)
+	})
+	return entries
+}
+
+func allDifferent(nums []int, base int) bool {
+    seen := make(map[int]struct{}, len(nums))
+
+    for _, n := range nums {
+        remainder := n % base
+
+        if _, exists := seen[remainder]; exists {
+            return false
+        }
+
+        seen[remainder] = struct{}{}
+    }
+
+    return true
+}
 
 func (s *Solution) FirstTask() int {
 	minimumLengths := make([]int, len(s.lines))
@@ -70,9 +100,27 @@ func (s *Solution) FirstTask() int {
 			minimumLengths[i] = 1
 			continue
 		}
-		minimumLengths[i] = fn.AskMe(line)
-	}
-	return fn.Sum(minimumLengths)
+		baseLength := len(commands)
+		for {
+			occupation := make([]int, 0, len(commands))
+			for _, entry := range orderIndices(commands) {	
+				if !allDifferent(entry.Indices, baseLength) {
+					for _, index := range entry.Indices {
+						occupation = append(occupation, index % baseLength)
+					}
+				} else {
+					occupation = append(occupation, entry.Indices[0] % baseLength)
+				}
+			}
+			if allDifferent(occupation, baseLength) {
+				minimumLengths[i] = baseLength
+				break
+			} else {
+				baseLength++
+			}
+		}
+}
+return fn.Sum(minimumLengths)
 }
 
 func (s *Solution) SecondTask() int {
