@@ -1,7 +1,10 @@
 // Package fn provides generic functional and numeric helpers.
 package fn
 
-import "cmp"
+import (
+	"cmp"
+	"fmt"
+)
 
 // Number is any integer or float type.
 type Number interface {
@@ -147,4 +150,12 @@ func MinMax[T cmp.Ordered](xs []T) (T, T) {
 		lo, hi = min(lo, x), max(hi, x)
 	}
 	return lo, hi
+}
+
+// Stop execution, prints the line and wait for user input
+func AskMe(line string) int {
+	fmt.Println(line)
+	var input string
+	fmt.Scanln(&input)
+	return 0
 }
