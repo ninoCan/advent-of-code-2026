@@ -16,8 +16,18 @@ func provideTestLines(t testing.TB) []string {
 	return aoc.MustExample(t, exampleBlock)
 }
 
+func TestFirstTaskLineByLine(t *testing.T) {
+	expected := []int{3, 2, 5, 4, 1, 1}
+	for i, line := range provideTestLines(t) {
+		actual := NewSolution([]string{line}).FirstTask()
+		if actual != expected[i] {
+			t.Errorf("FirstTask() = %d, expected %d for line %q", actual, expected[i], line)
+		}
+	}
+}
+
 func TestFirstTask(t *testing.T) {
-	expected := -1 // placeholder: fill in with the example answer
+	expected := 16
 	actual := NewSolution(provideTestLines(t)).FirstTask()
 	if actual != expected {
 		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
