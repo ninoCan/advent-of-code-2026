@@ -10,10 +10,12 @@ import (
 
 type Solution struct {
 	lines []string
+	numberMap map[int]string
 }
 
 func NewSolution(lines []string) *Solution {
-	return &Solution{lines: lines}
+	numberMap := map[int]string{0: "(no buttons pushed)"}
+	return &Solution{lines: lines, numberMap: numberMap}
 }
 
 func (s *Solution) FirstTask() int {
