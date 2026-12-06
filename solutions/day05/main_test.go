@@ -11,11 +11,23 @@ import (
 	"github.com/ninoCan/advent-of-code-2026/utils/parse"
 )
 
-const exampleBlock = 1
-
 func provideTestLineBlock(t testing.TB, index int) []string {
 	t.Helper()
 	return aoc.MustExample(t, index)
+}
+
+func TestParseButtons(t *testing.T) {
+	expected := []string{"[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]"}
+	actual := NewSolution(provideTestLineBlock(t, 0)).buttons
+	missing := make([]string, len(expected))
+	for _, button := range expected {
+		if !actual.Has(button) {
+			missing = append(missing, button)
+		}
+	}
+	if slices.Equal(missing, []string{}) {
+		t.Fatalf("Failed to parse the buttons:\nexpected = %v\n  actual = %v", expected, actual)
+	}
 }
 
 func TestLinesLogic(t *testing.T) {
@@ -49,7 +61,7 @@ func TestLinesLogic(t *testing.T) {
 
 func TestFirstTask(t *testing.T) {
 	expected := 4268
-	actual := NewSolution(provideTestLineBlock(t, 1)).FirstTask()
+	actual := NewSolution(provideTestLineBlock(t, 0)).FirstTask()
 	if actual != expected {
 		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
 	}
@@ -58,7 +70,7 @@ func TestFirstTask(t *testing.T) {
 func TestSecondTask(t *testing.T) {
 	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
 	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLineBlock(t, 1)).SecondTask()
+	actual := NewSolution(provideTestLineBlock(t, 0)).SecondTask()
 	if actual != expected {
 		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
 	}

@@ -11,6 +11,7 @@ import (
 type Solution struct {
 	lines []string
 	numberMap map[int]string
+	buttons   set.Set[string]
 }
 
 func NewSolution(lines []string) *Solution {
