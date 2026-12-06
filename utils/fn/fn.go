@@ -1,7 +1,10 @@
 // Package fn provides generic functional and numeric helpers.
 package fn
 
-import "cmp"
+import (
+	"cmp"
+	"slices"
+)
 
 // Number is any integer or float type.
 type Number interface {
@@ -147,4 +150,49 @@ func MinMax[T cmp.Ordered](xs []T) (T, T) {
 		lo, hi = min(lo, x), max(hi, x)
 	}
 	return lo, hi
+}
+
+// Combine a sequence of elements a repated number of times.
+// Supposet to return all the choose(n, k) k-combinations of set.
+// EG. choose(ABCD, 3) -> ABC ACD ABD BCD
+func Combinations[T any](items []T, repeat int) [][]T {
+	var result [][]T
+
+	var generate func(start int, current []T)
+	generate = func(start int, current []T) {
+		if len(current) == repeat {
+			result = append(result, slices.Clone(current))
+			return
+		}
+
+		for i := start; i < len(items); i++ {
+			generate(i+1, append(current, items[i]))
+		}
+	}
+
+	generate(0, nil)
+	return result
+}
+
+// Combine a sequence of elements up a max repated number of times.
+// Supposet to return all the up-to k-combinations of set.
+// EG. comb(ABCD, 3) -> . A B C D AB AC AD BC BD CD ABC ACD ABD BCD
+func UpToCombinations[T any](items []T, max int) [][]T {
+	var result [][]T
+
+	var generate func(start int, current []T)
+	generate = func(start int, current []T) {
+		result = append(result, slices.Clone(current))
+
+		if len(current) == max {
+			return
+		}
+
+		for i := start; i < len(items); i++ {
+			generate(i+1, append(current, items[i]))
+		}
+	}
+
+	generate(0, nil)
+	return result
 }
