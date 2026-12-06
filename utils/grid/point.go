@@ -4,7 +4,9 @@
 // Y grows downwards (row). Up is therefore {0, -1}.
 package grid
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type Point struct{ X, Y int }
 
@@ -48,4 +50,16 @@ func abs(x int) int {
 		return -x
 	}
 	return x
+}
+
+// Return the set of points that are equedistant from p
+func (p Point) Circle(radius int) []Point {
+	rim := []Point{}
+	for i := 0; i <= radius; i++ {
+		rim = append(rim, Point{X: p.X + (radius - i), Y: p.Y - i})
+		rim = append(rim, Point{X: p.X - (radius - i), Y: p.Y - i})
+		rim = append(rim, Point{X: p.X + (radius - i), Y: p.Y + i})
+		rim = append(rim, Point{X: p.X - (radius - i), Y: p.Y + i})
+	}
+	return rim
 }

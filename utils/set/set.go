@@ -4,9 +4,14 @@ package set
 import (
 	"iter"
 	"maps"
+	"slices"
 )
 
 type Set[T comparable] map[T]struct{}
+
+func (s Set[T]) First() T {
+	return slices.Collect(maps.Keys(s))[0]
+}
 
 func New[T comparable](items ...T) Set[T] {
 	s := make(Set[T], len(items))
