@@ -7,11 +7,22 @@ import (
 	"strings"
 )
 
+var naturalsRe = regexp.MustCompile(`\d+`)
 var intRe = regexp.MustCompile(`-?\d+`)
 
 // Ints extracts every (possibly negative) integer found in s.
 func Ints(s string) []int {
 	matches := intRe.FindAllString(s, -1)
+	out := make([]int, len(matches))
+	for i, m := range matches {
+		out[i] = MustAtoi(m)
+	}
+	return out
+}
+
+// Ints extracts every positive integer found in s.
+func Naturals(s string) []int {
+	matches := naturalsRe.FindAllString(s, -1)
 	out := make([]int, len(matches))
 	for i, m := range matches {
 		out[i] = MustAtoi(m)
