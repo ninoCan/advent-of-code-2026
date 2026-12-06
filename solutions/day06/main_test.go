@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
+	"github.com/ninoCan/advent-of-code-2026/utils/grid"
 )
 
 const exampleBlock = 0
@@ -24,7 +25,7 @@ func TestFirstTask(t *testing.T) {
 
 func TestSecondTask(t *testing.T) {
 	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
+	expected := grid.Point{X: 2, Y: 2}
 	actual := NewSolution(provideTestLines(t)).SecondTask()
 	if actual != expected {
 		t.Errorf("SecondTask() = %d, expected %d", actual, expected)

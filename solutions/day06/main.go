@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
+	"github.com/ninoCan/advent-of-code-2026/utils/grid"
 	"github.com/ninoCan/advent-of-code-2026/utils/parse"
 )
 
@@ -84,8 +85,8 @@ func parseData(s *Solution) map[int][]int {
 	return data
 }
 
-func (s *Solution) SecondTask() int {
-	return 0
+func (s *Solution) SecondTask() grid.Point {
+	return grid.Point{X: -1, Y: -1}
 }
 
 func main() {
