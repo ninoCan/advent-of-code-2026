@@ -10,12 +10,11 @@ import (
 
 type Solution struct {
 	lines []string
-	grid  [][]int
 }
 
 func NewSolution(lines []string) *Solution {
-	grid := make([][]int, len(lines)/2)
-	return &Solution{lines: lines, grid: grid}
+	return &Solution{lines: lines}
+}
 }
 
 func (s *Solution) FirstTask() int {
