@@ -15,7 +15,7 @@ __pycache__/
 .session-cookie
 
 # input files and puzzle prompts -- redistribution not allowed by AoC rules
-**/input.txt
+**/*input.txt
 solutions/**/README.md
 
 # editors
