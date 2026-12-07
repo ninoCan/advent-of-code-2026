@@ -16,7 +16,7 @@ func TestFirstTask(t *testing.T) {
 	expected := "10185,13797"
 	actual := NewSolution(provideTestLines(t)).FirstTask()
 	if actual != expected {
-		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
+		t.Errorf("FirstTask() = %s, expected %s", actual, expected)
 	}
 }
 

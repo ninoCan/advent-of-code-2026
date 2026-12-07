@@ -63,3 +63,17 @@ func (p Point) Circle(radius int) []Point {
 	}
 	return rim
 }
+
+func Baricenter(points ...Point) Point { 
+	var baricenter Point
+	total := len(points)
+	if total == 0 {
+		return baricenter
+	}
+	xs, ys := 0, 0
+	for _, point := range points {
+		xs += point.X
+		ys += point.Y
+	}
+	return Point{xs / total, ys / total}
+}
