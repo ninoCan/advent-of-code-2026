@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"regexp"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/parse"
@@ -46,7 +47,7 @@ func (d Directive) FromString(line string) Directive {
 		delta := Location{X: parse.MustAtoi(match[2]), Y: parse.MustAtoi(match[3])}
 		d = NewDirective(match[1], From, &delta, []string{match[4]})
 	default:
-		panic("You should be getting here!")
+		slog.Debug("Skipping line: ", line)
 	}
 	return d
 }
@@ -54,7 +55,7 @@ func (d Directive) FromString(line string) Directive {
 func MustMatch(line string, re *regexp.Regexp) []string {
 	match := re.FindStringSubmatch(line)
 	if match == nil {
-		panic(fmt.Sprintf("Line `%s` not matched: %v", line, match))
+		panic(fmt.Sprintf("Line `%s` not matched: %v", line, re))
 	}
 	return match
 }
@@ -62,9 +63,13 @@ func MustMatch(line string, re *regexp.Regexp) []string {
 func IdentifyLeftOvers(lines []string, objects map[string]Location) {
 	unknown := []string{}
 	for _, line := range lines {
-		match := MustMatch(line, regexp.MustCompile(`^(\S*) is`))[1]
-		if _, found := objects[match]; !found {
-			unknown = append(unknown, match)
+		match := regexp.MustCompile(`^(\S*) is`).FindStringSubmatch(line)
+		if match == nil {
+			slog.Debug("Skipping line: ", line)
+			continue
+		}
+		if _, found := objects[match[1]]; !found {
+			unknown = append(unknown, match[1])
 		}
 	}
 	fmt.Println("Here's the values still unknown:\n", unknown)
