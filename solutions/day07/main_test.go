@@ -1,6 +1,7 @@
 package main
 
 import (
+	"maps"
 	"os"
 	"testing"
 
@@ -17,6 +18,27 @@ func TestFirstTask(t *testing.T) {
 	actual := NewSolution(provideTestLines(t)).FirstTask()
 	if actual != expected {
 		t.Errorf("FirstTask() = %s, expected %s", actual, expected)
+	}
+}
+
+func TestResolveDirectives(t *testing.T) {
+	initial := map[string]Location{
+		"A": NewLocation(10606, 13707),
+		"E": NewLocation(10379, 13888),
+		"F": NewLocation(9960, 13817),
+	}
+	expected := map[string]Location{
+		"SHOVEL": NewLocation(10185, 13797),
+		"B":      NewLocation(10623, 13546),
+		"C":      NewLocation(10410, 13777),
+		"D":      NewLocation(10501, 13717),
+	}
+	maps.Insert(expected, maps.All(initial))
+	actual := NewSolution(provideTestLines(t)).ResolveDirectives(initial, "SHOVEL")
+	for key, value := range expected{
+		if actual[key] != value {
+			t.Fatalf("ResolveDirectives() %s failed:\nexpected =%v\n  actual = %v", key, expected, actual)
+		}
 	}
 }
 
