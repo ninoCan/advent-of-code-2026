@@ -6,10 +6,9 @@ import (
 	"github.com/ninoCan/advent-of-code-2026/utils/grid"
 )
 
-
 type Location grid.Point
 
-func (l Location) AsString() string { return fmt.Sprintf("%d,%d", l.X, l.Y) }
+func (l Location) String() string   { return fmt.Sprintf("%d,%d", l.X, l.Y) }
 func NewLocation(x, y int) Location { return Location{X: x, Y: y} }
 func baricenter(l Location, r Location) Location {
 	return Location(grid.Baricenter(grid.Point(l), grid.Point(r)))

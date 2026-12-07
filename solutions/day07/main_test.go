@@ -35,10 +35,24 @@ func TestResolveDirectives(t *testing.T) {
 	}
 	maps.Insert(expected, maps.All(initial))
 	actual := NewSolution(provideTestLines(t)).ResolveDirectives(initial, "SHOVEL")
-	for key, value := range expected{
+	for key, value := range expected {
 		if actual[key] != value {
 			t.Fatalf("ResolveDirectives() %s failed:\nexpected =%v\n  actual = %v", key, expected, actual)
 		}
+	}
+}
+
+func TestSecondTask(t *testing.T) {
+	notExpected := "0,0"
+	lines, err := aoc.ReadLines(aoc.InputFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sol := NewSolution(lines)
+	_ = sol.FirstTask()
+	actual := sol.SecondTask()
+	if actual == notExpected {
+		t.Errorf("SecondTask() = %s should not be %s", actual, notExpected)
 	}
 }
 

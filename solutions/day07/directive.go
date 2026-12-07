@@ -8,7 +8,6 @@ import (
 	"github.com/ninoCan/advent-of-code-2026/utils/parse"
 )
 
-
 type Instruction rune
 
 type Directive struct {
@@ -16,6 +15,22 @@ type Directive struct {
 	instruction Instruction
 	position    *Location
 	references  []string
+}
+
+type Action struct {
+	instruction Instruction
+	position    *Location
+	references  []string
+}
+
+func NewAction(instruction Instruction, position *Location, references []string) Action {
+	return Action{instruction: instruction, position: position, references: references}
+}
+func (a Action) String() string {
+	return fmt.Sprintf("{%c, %v, %v}", a.instruction, a.position, a.references)
+}
+func (a Action) ToDirective(label string) Directive {
+	return *new(Directive{label, a.instruction, a.position, a.references})
 }
 
 const (
@@ -47,9 +62,19 @@ func (d Directive) FromString(line string) Directive {
 		delta := Location{X: parse.MustAtoi(match[2]), Y: parse.MustAtoi(match[3])}
 		d = NewDirective(match[1], From, &delta, []string{match[4]})
 	default:
-		slog.Debug("Skipping line: ", line)
+		slog.Debug("Skipping line: ", "line", line)
 	}
 	return d
+}
+
+func (d Directive) Insert(in map[string][]Action) map[string][]Action {
+	a := NewAction(d.instruction, d.position, d.references)
+	if _, found := in[d.label]; !found {
+		in[d.label] = append(in[d.label], a)
+	} else {
+		in[d.label] = []Action{a}
+	}
+	return in
 }
 
 func MustMatch(line string, re *regexp.Regexp) []string {
@@ -60,17 +85,106 @@ func MustMatch(line string, re *regexp.Regexp) []string {
 	return match
 }
 
-func IdentifyLeftOvers(lines []string, objects map[string]Location) {
+func IdentifyLeftOvers(lines []string, objects map[string]Location) map[string][]Action {
+	known := []string{}
 	unknown := []string{}
+	polyDirectives := map[string][]Action{}
 	for _, line := range lines {
 		match := regexp.MustCompile(`^(\S*) is`).FindStringSubmatch(line)
 		if match == nil {
-			slog.Debug("Skipping line: ", line)
+			slog.Debug("Skipping line", "line", line)
 			continue
 		}
-		if _, found := objects[match[1]]; !found {
-			unknown = append(unknown, match[1])
+		label := match[1]
+		if _, found := objects[label]; !found {
+			unknown = append(unknown, label)
+			d := Directive{}.FromString(line)
+			a := NewAction(d.instruction, d.position, d.references)
+			for _, ref := range d.references {
+				if _, found := objects[ref]; found {
+					known = append(known, ref)
+				}
+			}
+			if _, known := polyDirectives[label]; !known {
+				polyDirectives[label] = []Action{a}
+			} else {
+				polyDirectives[label] = append(polyDirectives[label], a)
+			}
 		}
 	}
-	fmt.Println("Here's the values still unknown:\n", unknown)
+	if len(known) == 0 {
+		slog.Error("These are truly detached objects: ", "detached objects", unknown)
+	} else {
+		slog.Debug("You are a wizard, Harry!!!\n", "known objects", known)
+	}
+	return polyDirectives
+}
+
+func FromBetween(l, r Action) []Directive {
+	delta := l.position
+	if l.references[0] == r.references[0] {
+		return []Directive{
+			NewDirective(r.references[0], From, delta, []string{r.references[1]}),
+		}
+	} else if l.references[0] == r.references[1] {
+		return []Directive{
+			NewDirective(r.references[1], From, delta, []string{r.references[0]}),
+		}
+	}
+	return []Directive{}
+}
+
+func FromFrom(l, r Action) []Directive {
+	deltaL := l.position
+	deltaR := r.position
+	if deltaL.X == deltaR.X && deltaL.Y == deltaR.Y {
+
+		return []Directive{
+			NewDirective(l.references[0], From, new(Location{}), []string{r.references[0]}),
+		}
+	}
+	return []Directive{}
+}
+
+func BetweenBetween(l, r Action) []Directive {
+	if l.references[0] == r.references[0] {
+		return []Directive{
+			NewDirective(l.references[1], From, new(Location{}), []string{r.references[1]}),
+		}
+	} else if l.references[0] == r.references[1] {
+		return []Directive{
+			NewDirective(l.references[1], From, new(Location{}), []string{r.references[0]}),
+		}
+	} else if l.references[1] == r.references[0] {
+		return []Directive{
+			NewDirective(l.references[0], From, new(Location{}), []string{r.references[1]}),
+		}
+	} else if l.references[1] == r.references[1] {
+		return []Directive{
+			NewDirective(l.references[0], From, new(Location{}), []string{r.references[0]}),
+		}
+	}
+	return []Directive{}
+}
+
+func AtAt(l, r Directive) {
+	left, right := l.position, r.position
+	if left.X == right.X && left.Y == right.Y {
+		panic("This cannot be untangle")
+	}
+}
+
+func AtFrom(l, r Directive) []Directive {
+	delta := l.position
+	return []Directive{
+		NewDirective(r.references[0], At, delta, []string{}),
+	}
+}
+
+func AtBetween(l, r Directive) []Directive {
+	delta := l.position
+	new_delta := Location{X: 2 * delta.X, Y: 2 * delta.Y }
+	return []Directive{
+		NewDirective(r.references[0], From, &new_delta, []string{r.references[1]}),
+	}
 }
