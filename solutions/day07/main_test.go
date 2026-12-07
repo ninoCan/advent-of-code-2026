@@ -42,15 +42,6 @@ func TestResolveDirectives(t *testing.T) {
 	}
 }
 
-func TestSecondTask(t *testing.T) {
-	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLines(t)).SecondTask()
-	if actual != expected {
-		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
-	}
-}
-
 func BenchmarkSolution(b *testing.B) {
 	lines, err := aoc.ReadLines(aoc.InputFile)
 	if os.IsNotExist(err) {
