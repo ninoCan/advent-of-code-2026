@@ -69,11 +69,7 @@ func (d Directive) FromString(line string) Directive {
 
 func (d Directive) Insert(in map[string][]Action) map[string][]Action {
 	a := NewAction(d.instruction, d.position, d.references)
-	if _, found := in[d.label]; !found {
-		in[d.label] = append(in[d.label], a)
-	} else {
-		in[d.label] = []Action{a}
-	}
+	in[d.label] = append(in[d.label], a)
 	return in
 }
 
@@ -122,13 +118,15 @@ func IdentifyLeftOvers(lines []string, objects map[string]Location) map[string][
 
 func FromBetween(l, r Action) []Directive {
 	delta := l.position
-	if l.references[0] == r.references[0] {
+	newDelta := Location{X: delta.X * 2, Y: delta.Y * 2}
+	switch l.references[0] {
+	case r.references[0]:
 		return []Directive{
-			NewDirective(r.references[0], From, delta, []string{r.references[1]}),
+			NewDirective(r.references[0], From, &newDelta, []string{r.references[1]}),
 		}
-	} else if l.references[0] == r.references[1] {
+	case r.references[1]:
 		return []Directive{
-			NewDirective(r.references[1], From, delta, []string{r.references[0]}),
+			NewDirective(r.references[1], From, &newDelta, []string{r.references[0]}),
 		}
 	}
 	return []Directive{}
@@ -176,14 +174,15 @@ func AtAt(l, r Directive) {
 
 func AtFrom(l, r Directive) []Directive {
 	delta := l.position
+	newDelta := Location{X: -delta.X, Y: -delta.Y}
 	return []Directive{
-		NewDirective(r.references[0], At, delta, []string{}),
+		NewDirective(r.references[0], At, &newDelta, []string{}),
 	}
 }
 
 func AtBetween(l, r Directive) []Directive {
 	delta := l.position
-	new_delta := Location{X: 2 * delta.X, Y: 2 * delta.Y }
+	new_delta := Location{X: 2 * delta.X, Y: 2 * delta.Y}
 	return []Directive{
 		NewDirective(r.references[0], From, &new_delta, []string{r.references[1]}),
 	}
