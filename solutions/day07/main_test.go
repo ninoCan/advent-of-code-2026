@@ -3,9 +3,13 @@ package main
 import (
 	"maps"
 	"os"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
+	"github.com/ninoCan/advent-of-code-2026/utils/parse"
+	"gonum.org/v1/plot/plotter"
 )
 
 func provideTestLines(t testing.TB) []string {
@@ -42,8 +46,33 @@ func TestResolveDirectives(t *testing.T) {
 	}
 }
 
+// func TestPropagateCompletesAfterTargetIsKnown(t *testing.T) {
+// 	rules := []Directive{
+// 		NewDirective("X", At, &Location{X: 1, Y: 2}, nil),
+// 		NewDirective("C", From, &Location{X: 1}, []string{"B"}),
+// 		NewDirective("B", From, &Location{X: 1}, []string{"A"}),
+// 		NewDirective("A", At, &Location{}, nil),
+// 	}
+// 	objects := map[string]Location{}
+
+// 	propagate(objects, rules, countLocations(rules))
+
+// 	expected := map[string]Location{
+// 		"X": {X: 1, Y: 2},
+// 		"A": {},
+// 		"B": {X: 1},
+// 		"C": {X: 2},
+// 	}
+// 	for label, location := range expected {
+// 		if actual, ok := objects[label]; !ok || actual != location {
+// 			t.Errorf("location %s = %v, %t; want %v", label, actual, ok, location)
+// 		}
+// 	}
+// }
+
 func TestSecondTask(t *testing.T) {
 	notExpected := "0,0"
+	xMin, xMax, yMin, yMax := 16000, 21000, 10000, 16000
 	lines, err := aoc.ReadLines(aoc.InputFile)
 	if err != nil {
 		t.Fatal(err)
@@ -51,9 +80,21 @@ func TestSecondTask(t *testing.T) {
 	sol := NewSolution(lines)
 	_ = sol.FirstTask()
 	actual := sol.SecondTask()
-	if actual == notExpected {
-		t.Errorf("SecondTask() = %s should not be %s", actual, notExpected)
+	coords := strings.Split(actual, ",")
+	actualX, actualY := parse.MustAtoi(coords[0]), parse.MustAtoi(coords[1])
+	failConditions := (actual == notExpected) || !(xMin <= actualX && actualX <= xMax) || !(yMin <= actualY && actualY <= yMax)
+	if failConditions {
+		t.Errorf("SecondTask() = %s is not a valid coordinate", actual)
+		PlotKnowData(t, sol.objects)
 	}
+}
+
+func PlotKnowData(t *testing.T, objects map[string]Location) {
+	points := make(plotter.XYs, len(objects))
+	for idx, location := range slices.Collect(maps.Values(objects)) {
+		points[idx] = plotter.XY{X: float64(location.X), Y: float64(location.Y)}
+	}
+	aoc.Scatterplot(points)
 }
 
 func BenchmarkSolution(b *testing.B) {
