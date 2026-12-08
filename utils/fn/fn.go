@@ -3,6 +3,7 @@ package fn
 
 import (
 	"cmp"
+	"fmt"
 	"slices"
 )
 
@@ -195,4 +196,12 @@ func UpToCombinations[T any](items []T, max int) [][]T {
 
 	generate(0, nil)
 	return result
+}
+
+// Stop execution, prints the line and wait for user input
+func AskMe(line string) int {
+	fmt.Println(line)
+	var input string
+	fmt.Scanln(&input)
+	return 0
 }
