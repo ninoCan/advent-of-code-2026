@@ -82,7 +82,8 @@ func TestSecondTask(t *testing.T) {
 	actual := sol.SecondTask()
 	coords := strings.Split(actual, ",")
 	actualX, actualY := parse.MustAtoi(coords[0]), parse.MustAtoi(coords[1])
-	failConditions := (actual == notExpected) || !(xMin <= actualX && actualX <= xMax) || !(yMin <= actualY && actualY <= yMax)
+	failConditions := (actual == notExpected) ||
+		!(xMin <= actualX && actualX <= xMax) || !(yMin <= actualY && actualY <= yMax)
 	if failConditions {
 		t.Errorf("SecondTask() = %s is not a valid coordinate", actual)
 		PlotKnowData(t, sol.objects)

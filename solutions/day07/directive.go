@@ -187,3 +187,35 @@ func AtBetween(l, r Directive) []Directive {
 		NewDirective(r.references[0], From, &new_delta, []string{r.references[1]}),
 	}
 }
+
+func (d Directive) String() string {
+	switch d.instruction {
+	case At:
+		return fmt.Sprintf("%s is at %d,%d", d.label, d.position.X, d.position.Y)
+	case Between:
+		return fmt.Sprintf("%s is between %s and %s", d.label, d.references[0], d.references[1])
+	case From:
+		return fmt.Sprintf("%s is from %s by %d,%d", d.label, d.references[0], d.position.X, d.position.Y)
+	default:
+		panic(fmt.Sprintf("Unknown directive: %v", d.instruction))
+	}
+}
+
+func PrintReport(rules []Directive, objects map[string]Location) {
+	rulesAsLines := []string{}
+	fmt.Println("-------")
+	for _, rule := range rules {
+		ruleString := rule.String()
+		fmt.Println(ruleString)
+		rulesAsLines = append(rulesAsLines, ruleString)
+	}
+	fmt.Println("------")
+	for label, loc := range objects {
+		fmt.Println(label, loc)
+	}
+	fmt.Println("------")
+	for label, actions := range IdentifyLeftOvers(rulesAsLines, objects) {
+		fmt.Println(label, actions)
+	}
+	fmt.Println("------")
+}
