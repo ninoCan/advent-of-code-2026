@@ -2,8 +2,14 @@ package aoc
 
 import (
 	"fmt"
+	"image/color"
+	"log"
 	"runtime"
 	"time"
+
+	"gonum.org/v1/plot"
+	"gonum.org/v1/plot/plotter"
+	"gonum.org/v1/plot/vg"
 )
 
 func Spinner(cycle *int) rune {
@@ -33,4 +39,30 @@ func PrintProgress(cycle int, known int, total int, flush ...bool) {
 
 func GiveUp(counter int, threshold int) bool {
 	return threshold == counter
+}
+
+func Scatterplot(points plotter.XYs) {
+	p := plot.New()
+
+	p.Title.Text = "Scatter plot"
+	p.X.Label.Text = "X"
+	p.Y.Label.Text = "Y"
+
+	scatter, err := plotter.NewScatter(points)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	scatter.GlyphStyle.Color = color.RGBA{50, 105, 179, 255}
+	scatter.GlyphStyle.Radius = vg.Points(3)
+
+	p.Add(plotter.NewGrid(), scatter)
+
+	if err := p.Save(
+		6*vg.Inch,
+		4*vg.Inch,
+		"scatter.svg",
+	); err != nil {
+		log.Fatal(err)
+	}
 }
