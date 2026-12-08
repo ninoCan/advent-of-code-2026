@@ -4,20 +4,32 @@ package main
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
+	"github.com/ninoCan/advent-of-code-2026/utils/parse"
 )
 
 type Solution struct {
-	lines []string
+	lines  []string
+	engine *PasswordGenerator
 }
 
 func NewSolution(lines []string) *Solution {
-	return &Solution{lines: lines}
+	parseLine := func(line string) string {
+		return strings.Split(line, ": ")[1]
+	}
+
+	generator := new(PasswordGenerator{
+		seed:   parseLine(lines[0]),
+		pivot:  parse.MustAtoi(parseLine(lines[1])),
+		lenght: parse.MustAtoi(parseLine(lines[2])),
+	})
+	return &Solution{lines: lines, engine: generator}
 }
 
 func (s *Solution) FirstTask() string {
-	return 0
+	return s.engine.Generate()
 }
 
 func (s *Solution) SecondTask() int {

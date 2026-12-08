@@ -20,6 +20,20 @@ func TestFirstTask(t *testing.T) {
 	}
 }
 
+func TestSteps(t *testing.T) {
+	hintBlock := aoc.MustExample(t, 1)
+	solution := NewSolution(provideTestLines(t))
+	underTest := solution.engine.Scramble
+	for i := 0; i < 11; i++ {
+		input := hintBlock[i*5 + 1]
+		expected := hintBlock[i * 5 + 3]
+		actual := input + underTest(input, i)
+		if actual != expected {
+			t.Errorf("Scramle(base, %d) failed:\nexpected = %s\nactual = %s", i, expected, actual)
+		}
+	}
+}
+
 func TestSecondTask(t *testing.T) {
 	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
 	expected := -1 // placeholder: fill in with the example answer
