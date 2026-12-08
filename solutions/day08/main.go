@@ -16,7 +16,7 @@ func NewSolution(lines []string) *Solution {
 	return &Solution{lines: lines}
 }
 
-func (s *Solution) FirstTask() int {
+func (s *Solution) FirstTask() string {
 	return 0
 }
 
