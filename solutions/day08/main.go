@@ -32,8 +32,15 @@ func (s *Solution) FirstTask() string {
 	return s.engine.Generate()
 }
 
-func (s *Solution) SecondTask() int {
-	return 0
+func (s *Solution) SecondTask() string {
+	const offset = 100000000000000
+	passwordChars := []rune{}
+	start := offset + s.engine.pivot - 1
+	stop := start + s.engine.lenght
+	for i := start; i < stop; i++ {
+		passwordChars = append(passwordChars, []rune(s.engine.seed)[s.engine.GeneratingFunction(i)])
+	}
+	return string(passwordChars)
 }
 
 func main() {
