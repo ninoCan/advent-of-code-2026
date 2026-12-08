@@ -57,7 +57,26 @@ func (s *Solution) FirstTask() int {
 }
 
 func (s *Solution) SecondTask() int {
-	return 0
+	trie := NewButtonTrie()
+	valueCount := 0
+	looping := 0
+	depth := 0
+	for {
+		if len(trie.values) == valueCount {
+			looping++
+			if looping > 10 {
+				break
+			}
+		} else {
+			valueCount = len(trie.values)
+		}
+
+		for button := range s.buttons{
+			trie = trie.PressAgain(button, depth)	
+		}
+	}
+	values := slices.Collect(maps.Keys(trie.values))
+	return fn.Sum(values)
 }
 
 func main() {
