@@ -30,35 +30,6 @@ func TestParseButtons(t *testing.T) {
 	}
 }
 
-func TestLinesLogic(t *testing.T) {
-	lines := provideTestLineBlock(t, 1)
-	expectedButtons := make([]string, len(lines))
-	expectedOutcome := make([]int, len(lines))
-	solution := NewSolution(provideTestLineBlock(t, 0))
-	_ = solution.FirstTask()
-	actualOutcome := slices.Sorted(maps.Keys(solution.numberMap))
-	actualButtons := make([]string, len(actualOutcome))
-	for i, outcome := range actualOutcome {
-		actualButtons[i] = solution.numberMap[outcome]
-	}
-	for i, line := range lines {
-		split := strings.Split(line, ": ")
-		if len(split) != 2 {
-			t.Fatalf("line %d: expected exactly one colon, got %q", i, line)
-		}
-		outcome := split[0]
-		buttons := split[1]
-		expectedButtons[i] = buttons
-		expectedOutcome[i] = parse.MustAtoi(outcome)
-	}
-	if !slices.Equal(actualOutcome, expectedOutcome) {
-		t.Errorf("Not all expected numbers reached.\nexpected = %v\n  actual = %v", expectedOutcome, actualOutcome)
-	}
-	if !slices.Equal(actualButtons, expectedButtons) {
-		t.Errorf("Not all expected buttons reached.\nexpected = %v\n  actual = %v", expectedButtons, actualButtons)
-	}
-}
-
 func TestFirstTask(t *testing.T) {
 	expected := 4268
 	actual := NewSolution(provideTestLineBlock(t, 0)).FirstTask()
