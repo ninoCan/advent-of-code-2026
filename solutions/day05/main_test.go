@@ -1,14 +1,11 @@
 package main
 
 import (
-	"maps"
 	"os"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
-	"github.com/ninoCan/advent-of-code-2026/utils/parse"
 )
 
 func provideTestLineBlock(t testing.TB, index int) []string {
@@ -39,8 +36,7 @@ func TestFirstTask(t *testing.T) {
 }
 
 func TestSecondTask(t *testing.T) {
-	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
+	expected := 35332647
 	actual := NewSolution(provideTestLineBlock(t, 0)).SecondTask()
 	if actual != expected {
 		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
