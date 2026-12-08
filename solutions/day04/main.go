@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
 	"github.com/ninoCan/advent-of-code-2026/utils/fn"
@@ -59,7 +60,8 @@ func isShortenedValidLenght(line string, length int) (int, bool) {
 }
 
 func (s *Solution) SecondTask() int {
-	return 0
+	theLine := strings.Join(s.lines, "")
+	return shortestBarcodeLength(theLine)
 }
 
 func main() {

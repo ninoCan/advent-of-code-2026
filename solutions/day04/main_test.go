@@ -7,18 +7,14 @@ import (
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
 )
 
-// exampleBlock is the index (0-based) of the ``` code block in README.md
-// holding the example input. Alternatively use aoc.LinesRange("README.md", n, m).
-const exampleBlock = 0
-
-func provideTestLines(t testing.TB) []string {
+func provideTestLines(t testing.TB, index int) []string {
 	t.Helper()
-	return aoc.MustExample(t, exampleBlock)
+	return aoc.MustExample(t, index)
 }
 
 func TestFirstTaskLineByLine(t *testing.T) {
 	expected := []int{3, 2, 5, 4, 1, 1}
-	for i, line := range provideTestLines(t) {
+	for i, line := range provideTestLines(t, 0) {
 		actual := NewSolution([]string{line}).FirstTask()
 		if actual != expected[i] {
 			t.Errorf("FirstTask() = %d, expected %d for line %q", actual, expected[i], line)
@@ -36,16 +32,15 @@ func TestFirstTaskLineByLine(t *testing.T) {
 
 func TestFirstTask(t *testing.T) {
 	expected := 16
-	actual := NewSolution(provideTestLines(t)).FirstTask()
+	actual := NewSolution(provideTestLines(t, 0)).FirstTask()
 	if actual != expected {
 		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
 	}
 }
 
 func TestSecondTask(t *testing.T) {
-	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLines(t)).SecondTask()
+	expected := 16
+	actual := NewSolution(provideTestLines(t, 1)).SecondTask()
 	if actual != expected {
 		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
 	}
