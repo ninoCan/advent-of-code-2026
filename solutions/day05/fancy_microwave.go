@@ -10,12 +10,14 @@ import (
 	"github.com/ninoCan/advent-of-code-2026/utils/set"
 )
 
+type Buttons = set.Set[string]
+
 type FancyMicrowave struct {
 	value   int
-	buttons set.Set[string]
+	buttons Buttons
 }
 
-func NewFancyMicrowave(buttons set.Set[string]) *FancyMicrowave {
+func NewFancyMicrowave(buttons Buttons) *FancyMicrowave {
 	return &FancyMicrowave{value: 0, buttons: buttons}
 }
 
@@ -32,54 +34,58 @@ func (f *FancyMicrowave) Call(operation string) int {
 	if !f.buttons.Has(operation) {
 		panic(fmt.Sprintf("button `%s` not available", operation))
 	}
+	f.value = Excecute(f.value, operation)
+	return f.value
+}
+
+func Excecute(value int, operation string) int {
 	switch {
 	case digitize.MatchString(operation):
-		return f.Digitize(digitize.FindStringSubmatch(operation)[1])
+		return Digitize(value, digitize.FindStringSubmatch(operation)[1])
 	case multiply.MatchString(operation):
-		return f.Multiply(multiply.FindStringSubmatch(operation)[1])
+		return Multiply(value, multiply.FindStringSubmatch(operation)[1])
 	case divide.MatchString(operation):
-		return f.Divide(divide.FindStringSubmatch(operation)[1])
+		return Divide(value, divide.FindStringSubmatch(operation)[1])
 	case change.MatchString(operation):
 		matches := change.FindStringSubmatch(operation)
-		return f.Change(matches[1], matches[2])
+		return Change(value, matches[1], matches[2])
 	case operation == oct:
-		return f.Octal()
+		return Octal(value)
 	case operation == bksp:
-		return f.Backspace()
+		return Backspace(value)
 	}
 	panic("You shouldn't get here!")
-
 }
 
-func (f *FancyMicrowave) Digitize(digit string) int {
-	if f.value == 0 {
+func Digitize(current int, digit string) int {
+	if current == 0 {
 		return parse.MustAtoi(digit)
 	}
-	return parse.MustAtoi(fmt.Sprintf("%d%s", f.value, digit))
+	return parse.MustAtoi(fmt.Sprintf("%d%s", current, digit))
 }
 
-func (f *FancyMicrowave) Multiply(digit string) int {
+func Multiply(current int, digit string) int {
 	num := parse.MustAtoi(digit)
-	return f.value * num
+	return current * num
 }
 
-func (f *FancyMicrowave) Divide(digit string) int {
+func Divide(current int, digit string) int {
 	num := parse.MustAtoi(digit)
-	return f.value / num
+	return current / num
 }
 
-func (f *FancyMicrowave) Change(left, right string) int {
-	as_string := fmt.Sprintf("%d", f.value)
+func Change(current int, left, right string) int {
+	as_string := fmt.Sprintf("%d", current)
 	new_value := parse.MustAtoi(strings.ReplaceAll(as_string, left, right))
 	return new_value
 }
 
-func (f *FancyMicrowave) Octal() int {
-	return parse.MustAtoi(strconv.FormatInt(int64(f.value), 8))
+func Octal(current int) int {
+	return parse.MustAtoi(strconv.FormatInt(int64(current), 8))
 }
 
-func (f *FancyMicrowave) Backspace() int {
-	as_string := fmt.Sprintf("%d", f.value)
+func Backspace(current int) int {
+	as_string := fmt.Sprintf("%d", current)
 	if len(as_string) == 1 {
 		return 0
 	}
