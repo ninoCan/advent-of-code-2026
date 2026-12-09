@@ -24,7 +24,7 @@ func TestFirstTask(t *testing.T) {
 		if actual != expectedValues[i] {
 			t.Errorf("FirstTask() = %d, expected %d", actual, expectedValues[i])
 			fmt.Println("--- expected ---: ", expectedBoards[i])
-			fmt.Println("---- actual ----: ", sol.motherboard.deducedSchema)
+			fmt.Println("---- actual ----: ", sol.mainboard.deducedSchema)
 		}
 	}
 }
