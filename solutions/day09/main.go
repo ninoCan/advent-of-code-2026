@@ -10,6 +10,7 @@ import (
 
 type Solution struct {
 	lines []string
+	motherboard Motherboard
 }
 
 func NewSolution(lines []string) *Solution {
@@ -17,7 +18,7 @@ func NewSolution(lines []string) *Solution {
 }
 
 func (s *Solution) FirstTask() int {
-	return 0
+	return s.motherboard.printingTime
 }
 
 func (s *Solution) SecondTask() int {
