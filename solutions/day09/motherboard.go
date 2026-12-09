@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type Trace = rune
 
 const (
@@ -13,6 +15,7 @@ const (
 	bottomRight      Trace = 'J'
 	obstruction      Trace = '#'
 	damaged          Trace = '.'
+	NOT_IMPLEMENTED = "not yet implemented"
 )
 
 var PRINT_TIMES = map[Trace]int{
@@ -50,25 +53,63 @@ func (s *Solution) deduce(x, y int) Trace {
 		return obstruction
 	case input != damaged:
 		return input
-	case x == 0 && y == 0:
-		return topLeft
-	case x == m.maxX && y == 0:
-		return topRight
-	case x == 0 && y == m.maxY:
-		return bottomLeft
-	case x == m.maxX && y == m.maxY:
-		return bottomRight
-	// damaged zone
-	case s.lookAhead(x, y) == obstruction:
-		if y == 0 {
+	case x == 0:
+		switch y {
+		case 0:	
 			return topLeft
-		} else if y == m.maxY {
+		case m.maxY:
 			return bottomLeft
+		default:
+			return s.leftWall(x, y)
 		}
-		above, below := s.lookAbove(x, y), s.lookAfoot(x, y)
-	case s.lookAback(x, y) == obstruction:
-		return obstruction
+	case x == m.maxX:
+		switch y {
+		case 0:
+			return topRight
+		case m.maxY:
+			return bottomRight
+		default:
+			panic("not implemented")
+		}
+	case y == 0:
+		panic("not implemented")
+	case y == m.maxY:
+		panic("not implemented")
+	default:
+		panic("not implemented")
 	}
+}
+
+func (s *Solution) leftWall(x int, y int) Trace {
+	switch s.lookAbove(x, y) {
+	case obstruction, bottomLeft:
+		return topLeft
+	case vertical, topLeft:
+		return vertical
+	case damaged:
+		switch s.lookAhead(x, y) {
+		case damaged, obstruction, bottomLeft, topLeft, vertical:
+			return damaged
+		case horizontal, bottomRight, topRight:
+			switch s.lookAfoot(x, y) {
+			case damaged, obstruction, topLeft:
+				return damaged
+			case vertical, bottomLeft:
+				return topLeft
+			}
+		}
+	}
+	panic(fmt.Sprintf("reached unreachable case: (%d, %d) = %c", x, y, s.matrix[[2]int{x, y}]))
+}
+
+func (s *Solution) rightWall(x int, y int) Trace {
+	panic(NOT_IMPLEMENTED)
+}
+func (s *Solution) topWall(x int, y int) Trace {
+	panic(NOT_IMPLEMENTED)
+}
+func (s *Solution) bottomWall(x int, y int) Trace {
+	panic(NOT_IMPLEMENTED)
 }
 
 func (s *Solution) obstructionAhead(above, below Trace) rune {
@@ -76,11 +117,11 @@ func (s *Solution) obstructionAhead(above, below Trace) rune {
 	case obstruction:
 		return topLeft
 	case vertical, topLeft, topRight:
-		switch below {
-		}
+		panic(NOT_IMPLEMENTED)
 	case horizontal:
-		continue
+		panic(NOT_IMPLEMENTED)
 	}
+	panic(fmt.Sprintf("reached unreachable case: above = %c, below = %c", above, below))
 }
 
 func (s *Solution) obstructionAback(above, below Trace) rune {
@@ -88,11 +129,11 @@ func (s *Solution) obstructionAback(above, below Trace) rune {
 	case obstruction:
 		return topLeft
 	case vertical, topLeft, topRight:
-		switch below {
-		}
+		panic(NOT_IMPLEMENTED)
 	case horizontal:
-		continue
+		panic(NOT_IMPLEMENTED)
 	}
+	panic(fmt.Sprintf("reached unreachable case: above = %c, below = %c", above, below))
 }
 
 func (s *Solution) lookAback(x, y int) rune {
