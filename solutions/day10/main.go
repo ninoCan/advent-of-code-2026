@@ -9,7 +9,8 @@ import (
 )
 
 type Solution struct {
-	lines []string
+	lines                []string
+	labyrinths           []Labyrinth
 }
 
 func NewSolution(lines []string) *Solution {
