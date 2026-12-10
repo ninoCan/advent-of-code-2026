@@ -6,19 +6,37 @@ import (
 	"fmt"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
+	"github.com/ninoCan/advent-of-code-2026/utils/fn"
 )
 
 type Solution struct {
 	lines                []string
-	labyrinths           []Labyrinth
+	labyrinths           []*Labyrinth
 }
 
 func NewSolution(lines []string) *Solution {
-	return &Solution{lines: lines}
+	labs := make([]*Labyrinth, 0)
+	l, labLines := 0, []string{}
+	for _, line := range lines {
+		if line != "" {
+			labLines = append(labLines, line)
+			continue
+		}
+		l++
+		labs = append(labs, NewLabyrinth(labLines))
+		labLines = []string{}
+	}
+	return &Solution{lines: lines, labyrinths: labs}
 }
 
 func (s *Solution) FirstTask() int {
-	return 0
+	labResults := make([]int, len(s.labyrinths))
+	for i := range s.labyrinths {
+		_len := func(x string) int {return len(x)} 
+		LabyrintInstructionLengths := fn.Map(s.labyrinths[i].minimalInstructions, _len)
+		labResults[i] = fn.Sum(LabyrintInstructionLengths)
+	}
+	return fn.Product(labResults)	
 }
 
 func (s *Solution) SecondTask() int {
