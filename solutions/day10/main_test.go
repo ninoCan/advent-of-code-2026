@@ -27,7 +27,7 @@ func TestMininalInstructions(t *testing.T) {
 	_ = underTest.FirstTask()
 	for i, expected := range expectedTotalInstructions {
 		_len := func(x string) int {return len(x)} 
-		actualLabyrintInstructionLengths := fn.Map(underTest.labyrinths[i].minimalInstructions, _len)
+	 	actualLabyrintInstructionLengths := fn.Map(underTest.labyrinths[i].minimalInstructions, _len)
 		actual := fn.Sum(actualLabyrintInstructionLengths)	
 		if actual != expected {
 			t.Errorf("Labyrinth %d total fails: %d, expected %d", i, actual, expected)

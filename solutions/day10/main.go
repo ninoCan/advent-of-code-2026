@@ -10,21 +10,21 @@ import (
 )
 
 type Solution struct {
-	lines                []string
-	labyrinths           []*Labyrinth
+	lines      []string
+	labyrinths []*Labyrinth
 }
 
 func NewSolution(lines []string) *Solution {
 	labs := make([]*Labyrinth, 0)
 	l, labLines := 0, []string{}
 	for _, line := range lines {
-		if line != "" {
-			labLines = append(labLines, line)
-			continue
+		if line == "" || l == len(lines) - 1 {
+			labs = append(labs, NewLabyrinth(labLines))
+			l++
+			labLines = []string{}
+		continue
 		}
-		l++
-		labs = append(labs, NewLabyrinth(labLines))
-		labLines = []string{}
+		labLines = append(labLines, line)
 	}
 	return &Solution{lines: lines, labyrinths: labs}
 }
@@ -32,11 +32,11 @@ func NewSolution(lines []string) *Solution {
 func (s *Solution) FirstTask() int {
 	labResults := make([]int, len(s.labyrinths))
 	for i := range s.labyrinths {
-		_len := func(x string) int {return len(x)} 
+		_len := func(x string) int { return len(x) }
 		LabyrintInstructionLengths := fn.Map(s.labyrinths[i].minimalInstructions, _len)
 		labResults[i] = fn.Sum(LabyrintInstructionLengths)
 	}
-	return fn.Product(labResults)	
+	return fn.Product(labResults)
 }
 
 func (s *Solution) SecondTask() int {
