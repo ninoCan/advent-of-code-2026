@@ -2,20 +2,21 @@ package main
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/ninoCan/advent-of-code-2026/utils/aoc"
 )
 
-func provideTestLines(t testing.TB) []string {
+func provideTestLines(t testing.TB, index int) []string {
 	t.Helper()
-	return aoc.MustExample(t, 0)
+	return aoc.MustExample(t, index)
 }
 
 func TestFirstTask(t *testing.T) {
 	inputStub := 2026
 	expected := 3545
-	actual := NewSolution(provideTestLines(t), inputStub).FirstTask()
+	actual := NewSolution(provideTestLines(t, 0), inputStub).FirstTask()
 	if actual != expected {
 		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
 	}
@@ -23,11 +24,21 @@ func TestFirstTask(t *testing.T) {
 
 func TestSecondTask(t *testing.T) {
 	inputStub := 2026
-	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
-	expected := -1 // placeholder: fill in with the example answer
-	actual := NewSolution(provideTestLines(t), inputStub).SecondTask()
+	expected := 40
+	actual := NewSolution(provideTestLines(t, 0), inputStub).SecondTask()
 	if actual != expected {
 		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
+	}
+}
+
+func TestLocationIDs(t *testing.T) {
+	inputStub := 2026
+	expected := strings.Join(provideTestLines(t, 1), "")
+	sol := NewSolution(provideTestLines(t, 0), inputStub)
+	_ = sol.SecondTask()
+	actual := sol.accumulator.locationIDs.String()
+	if actual != expected {
+		t.Errorf("SecondTask() = %s, expected %s", actual, expected)
 	}
 }
 

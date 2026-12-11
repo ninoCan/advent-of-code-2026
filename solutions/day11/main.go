@@ -9,7 +9,7 @@ import (
 )
 
 type Solution struct {
-	lines []string
+	lines       []string
 	accumulator *Accumulator
 }
 
