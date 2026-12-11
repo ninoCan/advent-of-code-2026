@@ -22,9 +22,10 @@ func TestFirstTask(t *testing.T) {
 }
 
 func TestSecondTask(t *testing.T) {
+	inputStub := 2026
 	t.Skip("part two not unlocked yet: run `make update-prompt` after solving part one")
 	expected := -1 // placeholder: fill in with the example answer
-actual := NewSolution(provideTestLines(t), inputStub).SecondTask()
+	actual := NewSolution(provideTestLines(t), inputStub).SecondTask()
 	if actual != expected {
 		t.Errorf("SecondTask() = %d, expected %d", actual, expected)
 	}
@@ -36,7 +37,7 @@ func BenchmarkSolution(b *testing.B) {
 		b.Skip("no input.txt: run `make input`")
 	}
 	for b.Loop() {
-		s := NewSolution(lines)
+		s := NewSolution(lines, 2026)
 		s.FirstTask()
 		s.SecondTask()
 	}
