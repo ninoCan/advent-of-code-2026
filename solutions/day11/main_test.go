@@ -22,6 +22,15 @@ func TestFirstTask(t *testing.T) {
 	}
 }
 
+func TestResolve(t *testing.T) {
+	expected := 3545
+	inputStub := 2026
+	actual := NewSolution(provideTestLines(t, 0), inputStub).Resolve(inputStub)
+	if actual != expected {
+		t.Errorf("FirstTask() = %d, expected %d", actual, expected)
+	}
+}
+
 func TestSecondTask(t *testing.T) {
 	inputStub := 2026
 	expected := 40

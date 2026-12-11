@@ -27,7 +27,21 @@ func (s *Solution) FirstTask() int {
 }
 
 func (s *Solution) SecondTask() int {
-	return 0
+	for n := -10_000; n <= 10_000; n++ {
+		res := s.Resolve(n)
+		if res == 2026 {
+			s.accumulator.locationIDs = append(s.accumulator.locationIDs, n)
+		}
+	}
+	return len(s.accumulator.locationIDs)
+}
+
+func (s *Solution) Resolve(initial int) int {
+	acc := initial
+	for _, line := range s.lines {
+		acc = Evaluate(acc, line)
+	}
+	return acc
 }
 
 func main() {
