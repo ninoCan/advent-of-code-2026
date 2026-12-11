@@ -10,11 +10,11 @@ import (
 
 type Solution struct {
 	lines []string
-	initValue int
+	accumulator *Accumulator
 }
 
 func NewSolution(lines []string, initValue int) *Solution {
-	return &Solution{lines: lines, initValue: initValue}
+	return &Solution{lines: lines, accumulator: NewAccumulator(initValue)}
 }
 
 func (s *Solution) FirstTask() int {
