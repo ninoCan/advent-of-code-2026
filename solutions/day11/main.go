@@ -10,10 +10,11 @@ import (
 
 type Solution struct {
 	lines []string
+	initValue int
 }
 
-func NewSolution(lines []string) *Solution {
-	return &Solution{lines: lines}
+func NewSolution(lines []string, initValue int) *Solution {
+	return &Solution{lines: lines, initValue: initValue}
 }
 
 func (s *Solution) FirstTask() int {
