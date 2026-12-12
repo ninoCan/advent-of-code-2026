@@ -9,14 +9,16 @@ import (
 )
 
 type Solution struct {
-	lines []string
+	lines         []string
+	roomTemplates []RoomTemplate
+	room          RoomDeployment
 }
 
 func NewSolution(lines []string) *Solution {
 	return &Solution{lines: lines}
 }
 
-func (s *Solution) FirstTask() int {
+func (s *Solution) FirstTask(steps int) int {
 	return 0
 }
 
@@ -26,6 +28,6 @@ func (s *Solution) SecondTask() int {
 
 func main() {
 	solution := NewSolution(aoc.MustReadInput())
-	fmt.Println("The first answer is", solution.FirstTask())
+	fmt.Println("The first answer is", solution.FirstTask(8))
 	fmt.Println("The second answer is", solution.SecondTask())
 }
